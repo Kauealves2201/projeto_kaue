@@ -23,32 +23,9 @@ programa {
 		real valor_desconto = 0.0
 		real valor_final = 0.0
 
-
-	funcao inicio() {
-	
-		
-		// 1. LAÇO PRINCIPAL DO SISTEMA (Mudado para rodar até que o usuário decida sair no pagamento)
-		enquanto (opcao_menu_principal != 99) {
-			// Limpa a tela a cada iteração para manter o menu organizado
-			limpa()
-			escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
-			escreva("------------------------------------\n")
-			escreva("MENU PRINCIPAL\n")
-			escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
-			escreva("2. Ver Meus Itens no Carrinho (READ)\n")
-			escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
-			escreva("4. Remover Item do Carrinho (DELETE)\n")
-			escreva("0. Finalizar Compra e Ir ao Pagamento\n")
-			escreva("Escolha uma opção: \n")
-			leia(opcao_menu_principal)
-			
-			escolha (opcao_menu_principal) {
-				
-				// ===================================================
-				// C - CREATE (Adicionar Itens ao Carrinho)
-				// ===================================================
-				caso 1:
-					limpa()
+  funcao adicionar_produto() {
+    
+limpa()
 					escreva("--- CATÁLOGO DE PRODUTOS ---\n")
 					escreva("1. Camisa Esportiva (Estoque: ", estoque_prod1, ") - R$ ", preco_prod1, "\n")
 					escreva("2. Boné Casual (Estoque: ", estoque_prod2, ") - R$ ", preco_prod2, "\n")
@@ -87,29 +64,35 @@ programa {
 					}
 					escreva("Pressione ENTER para voltar ao menu...\n")
 					leia(tecla_pausa)
-					pare
-					
+
+    
+  }
+
+	funcao inicio() {
+	
+		
+		// 1. LAÇO PRINCIPAL DO SISTEMA (Mudado para rodar até que o usuário decida sair no pagamento)
+		enquanto (opcao_menu_principal != 99) {
+			// Limpa a tela a cada iteração para manter o menu organizado
+			limpa()
+			escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
+			escreva("------------------------------------\n")
+			escreva("MENU PRINCIPAL\n")
+			escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
+			escreva("2. Ver Meus Itens no Carrinho (READ)\n")
+			escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
+			escreva("4. Remover Item do Carrinho (DELETE)\n")
+			escreva("0. Finalizar Compra e Ir ao Pagamento\n")
+			escreva("Escolha uma opção: \n")
+			leia(opcao_menu_principal)
+			
+			escolha (opcao_menu_principal) {
+				
 				// ===================================================
-				// R - READ (Visualizar o Carrinho)
+				// C - CREATE (Adicionar Itens ao Carrinho)
 				// ===================================================
-				caso 2:
-					limpa()
-					escreva("--- MEU CARRINHO DE COMPRAS ---\n")
-					se (qtd_carrinho_prod1 == 0 e qtd_carrinho_prod2 == 0 e qtd_carrinho_prod3 == 0) {
-						escreva("Seu carrinho está vazio.\n")
-					} senao {
-						se (qtd_carrinho_prod1 > 0) {
-							escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva (R$ ", (qtd_carrinho_prod1 * preco_prod1), ")\n")
-						}
-						se (qtd_carrinho_prod2 > 0) {
-							escreva("- ", qtd_carrinho_prod2, "x Boné Casual (R$ ", (qtd_carrinho_prod2 * preco_prod2), ")\n")
-						}
-						se (qtd_carrinho_prod3 > 0) {
-							escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida (R$ ", (qtd_carrinho_prod3 * preco_prod3), ")\n")
-						}
-					}
-					escreva("Pressione ENTER para voltar ao menu...\n")
-					leia(tecla_pausa)
+				caso 1:
+          adicionar_produto()
 					pare
 					
 				// ===================================================
